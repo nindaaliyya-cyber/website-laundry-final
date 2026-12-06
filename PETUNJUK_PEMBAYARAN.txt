@@ -1,0 +1,18 @@
+PEMASANGAN PEMBAYARAN LAUNDRY NI-KI
+
+Backup database dan folder website sebelum mengganti file.
+Jalankan payment_migration.sql SATU KALI pada database laundry_db. Jika database Laragon dan hosting terpisah, jalankan sekali pada masing-masing database.
+Isi Server Key dan Client Key Sandbox di midtrans_config.php. Jangan membagikan Server Key atau mengunggahnya ke GitHub.
+Mulai dari Sandbox. Uji QRIS dan Virtual Account terlebih dahulu sebelum mempertimbangkan Production.
+
+Alur:
+1. Pelanggan memilih Tunai atau Online saat membuat pesanan.
+2. Admin/karyawan mengisi berat final lalu menyimpan. Total dihitung dari berat final x tarif layanan.
+3. Pembayaran tunai: admin/karyawan menekan Tandai lunas setelah uang diterima.
+4. Pembayaran online: pelanggan membuka Bayar/Lanjutkan setelah total final tersedia, lalu memilih QRIS atau VA di halaman Midtrans.
+5. Status online diperiksa ke API Midtrans oleh cek_pembayaran.php.
+
+Catatan:
+- Paket ini memeriksa status saat pelanggan meminta pemeriksaan; belum memakai webhook otomatis.
+- Hosting harus mendukung HTTPS outbound dan ekstensi cURL.
+- Jangan mengaktifkan Production sebelum seluruh uji Sandbox berhasil.
